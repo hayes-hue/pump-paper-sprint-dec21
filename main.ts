@@ -1,12 +1,12 @@
-// Pump.fun 6H paper sprint bot (v2: strong-coin short holds).
+// Pump.fun 6H paper sprint bot, Dec 21 round (v2: tuned strong-coin short holds).
 // Protocol: agent-fun/replay/v2. Reads hello/batch/done lines on stdin,
 // replies to every batch with orders on stdout. Deterministic: no clock,
 // no randomness; decisions depend only on the event stream.
 //
-// Strategy: enter only on a fresh cross up through 3.2x the creation price
+// Strategy: enter only on a fresh cross up through 3.0x the creation price
 // with at least 5 distinct buyers (broad demand, not one wallet painting
 // the curve). One round trip per coin. Add once on a fresh 5x cross while
-// in profit. Exit on +30% take profit, -10% stop loss, 150-slot time stop,
+// in profit. Exit on +28% take profit, -9% stop loss, 140-slot time stop,
 // or a stall (no new peak for 60 slots without much profit). If round-trip
 // progress falls behind the 20-coin guardrail pace for a 6-hour window,
 // relax the entry multiple in tiers with smaller size so the guardrail is
@@ -37,14 +37,14 @@ type Position = {
 };
 
 const LAMPORTS = 1_000_000_000;
-const ENTRY_MULTIPLE = 3.2;
+const ENTRY_MULTIPLE = 3.0;
 const ADD_MULTIPLE = 5.0;
 const MIN_BUYERS = 5;
-const TARGET_SOL = 0.4;
-const ADD_SOL = 0.3;
-const TAKE_PROFIT = 0.3;
-const STOP_LOSS = -0.1;
-const TIME_STOP_SLOTS = 150;
+const TARGET_SOL = 0.38;
+const ADD_SOL = 0.28;
+const TAKE_PROFIT = 0.28;
+const STOP_LOSS = -0.09;
+const TIME_STOP_SLOTS = 140;
 const STALL_SLOTS = 60;
 const MAX_OPEN = 5;
 const CROSS_FRESH_SLOTS = 30;
